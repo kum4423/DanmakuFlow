@@ -1,32 +1,52 @@
+[![DanmakuFlowのアイコン](https://github.com/kum4423/DanmakuFlow/raw/main/docs/icon.png)](https://github.com/kum4423/DanmakuFlow/blob/main/docs/icon.png)
+
 # DanmakuFlow
 
 **YouTubeにニコニコ動画風の流れるコメント（弾幕）を表示するFirefoxアドオン。**
 独自のサーバーは使わず、すべてブラウザの中だけで動きます。
 
-<img src="icons/icon-96.png" width="96" height="96" alt="DanmakuFlow のアイコン">
-
-![Firefox 140+](https://img.shields.io/badge/Firefox-140%2B-FF7139?style=flat-square&logo=firefoxbrowser&logoColor=white)
+![Firefox](https://img.shields.io/badge/Firefox-140%2B-FF7139?style=flat-square&logo=firefoxbrowser&logoColor=white)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-4A90D9?style=flat-square)
 ![YouTube](https://img.shields.io/badge/YouTube-only-FF0000?style=flat-square&logo=youtube&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+
+[![弾幕の表示例。暗い背景の上を、右から左へ日本語のコメントが流れている](https://github.com/kum4423/DanmakuFlow/raw/main/docs/main.png)](https://github.com/kum4423/DanmakuFlow/blob/main/docs/main.png)
+
+画面はサンプルです（映像は背景の見本、コメントは例です。YouTubeの画面そのものではなく、このアドオンの描画部分で作っています）。
 
 ---
 
 ## ✨ できること
 
-| | 場面 | 流れるコメント |
+| | 機能 | 内容 |
 |---|---|---|
-| 🔴 | ライブ配信・チャットリプレイ | チャット欄に届いた新着メッセージ |
-| 🎬 | 通常の動画 | コメント欄のうち、`1:23` のような**タイムスタンプ付き**のもの。その時刻に再生が来たときに流れます |
+| 🔴 | ライブ配信 | チャット欄に届いた新着メッセージを、弾幕にして流します。チャットリプレイも同じです |
+| 🎬 | 通常の動画 | コメント欄のうち、`1:23` のような**タイムスタンプ付き**のものを、その時刻に再生が来たときに流します |
 | ⏯️ | 再生との同期 | 一時停止で止まり、再生速度に合わせて流れ、シークすると流れ直します |
 | 📺 | 広告 | 広告の再生中は表示しません |
 | 🎛️ | 設定 | 不透明度・文字サイズ・速度・表示範囲を変えられます |
+| 🔒 | プライバシー | 通信先は `youtube.com` だけです。保存するのは設定だけです |
 
 タイムスタンプのないコメントは、通常の動画では流れません。音楽やゲーム実況のようにタイムスタンプ付きコメントが多い動画ほどにぎやかになります。
 
+## 🎛️ 設定画面
+
+ツールバーの DanmakuFlow のアイコンを押すと、設定画面が開きます。変更はすぐに反映されます。
+
+[![DanmakuFlowの設定画面。弾幕の表示、不透明度、文字サイズ、流れる時間、表示範囲、コメント取得ページ数のスライダーが並んでいる](https://github.com/kum4423/DanmakuFlow/raw/main/docs/popup.png)](https://github.com/kum4423/DanmakuFlow/blob/main/docs/popup.png)
+
+| 設定 | 内容 |
+|---|---|
+| 弾幕を表示 | オン／オフ |
+| 不透明度 | コメントの濃さ |
+| 文字サイズ | 14〜48px |
+| 流れる時間 | 画面を横切る秒数。短いほど速くなります |
+| 表示範囲 | 画面の上から何％の範囲に流すか |
+| コメント取得ページ数 | 通常動画で取得するコメントの量。1ページで約20件です。次に開く動画から反映されます |
+
 ## 🚀 はじめかた
 
-まだ Firefox Add-ons には公開していません。次のどちらかで入れてください。
+まだ Firefox Add-ons には公開していません。Firefox 140 以降で、次のどちらかの方法で入れてください。
 
 **とりあえず試す（一時的に読み込む）**
 
@@ -47,20 +67,23 @@ npx web-ext sign --channel=unlisted --api-key=<JWT issuer> --api-secret=<JWT sec
 
 できあがった `.xpi` を Firefox にドラッグ＆ドロップすると、通常のアドオンとして入ります。
 
+**更新**
+
+`git pull` するか、ZIPを取り直します。一時的に読み込んでいる場合は、`about:debugging` のアドオンの欄で「再読み込み」を押してください。署名した `.xpi` は、新しく署名したものを入れ直します。
+
 ## 🎮 使い方
 
 1. YouTubeで動画かライブ配信を開きます。
-2. 動画の上にコメントが流れます。流れない場合は、ツールバーの DanmakuFlow のアイコンを押して「弾幕を表示」がオンか確認してください。
-3. アイコンを押すと出る設定画面で、見た目を調整できます。
+2. 動画の上にコメントが流れます。
+3. 流れない場合は、ツールバーのアイコンを押して「弾幕を表示」がオンか確認してください。
 
-| 設定 | 内容 |
+| 操作 | 動き |
 |---|---|
-| 弾幕を表示 | オン／オフ |
-| 不透明度 | コメントの濃さ |
-| 文字サイズ | 14〜48px |
-| 流れる時間 | 画面を横切る秒数。短いほど速くなります |
-| 表示範囲 | 画面の上から何％の範囲に流すか |
-| コメント取得ページ数 | 通常動画で取得するコメントの量。1ページで約20件です。次に開く動画から反映されます |
+| 動画を一時停止する | 流れているコメントも止まります |
+| 再生速度を変える | コメントの流れる速さも変わります |
+| シークする | 画面のコメントを消し、移動先の時刻から流し直します |
+| 次の動画を開く | 自動で切り替わり、ページの再読み込みは要りません |
+| ツールバーのアイコンを押す | 設定画面が開きます |
 
 ## 🛠️ 困ったときは
 
@@ -75,6 +98,16 @@ npx web-ext sign --channel=unlisted --api-key=<JWT issuer> --api-secret=<JWT sec
 
 **急に動かなくなった**
 YouTubeの画面やデータの形式が変わると、動かなくなることがあります。Firefoxの開発者ツール（F12）のコンソールに `[DanmakuFlow]` で始まるメッセージが出ていれば、Issueに貼ってください。
+
+**制限事項**
+
+- 対応しているのは YouTube（`www.youtube.com`）だけです。
+- 通常の動画では、タイムスタンプのないコメントは流れません。
+- 通常の動画のコメントは、`/youtubei/v1/next`（非公式のAPI）で取得しています。リクエストの間隔を400ms空け、取得ページ数も絞っています。
+
+**アンインストール**
+
+一時的に読み込んだ場合は、`about:debugging` で「削除」を押すか、Firefoxを閉じてください。署名して入れた場合は、`about:addons` から削除します。設定も一緒に消えます。
 
 ## 👩‍💻 開発者向け
 
@@ -106,10 +139,9 @@ src/content.js         全体の制御（ページ遷移の検知・モード切
 src/chat-observer.js   live_chat のiframe内のチャット監視
 popup/                 設定画面
 icons/                 アイコン（icon.svg が元データ、icon-*.png はそこから書き出したもの）
+docs/                  READMEの画像（icon.png、main.png、popup.png）
 test/run.js            単体テスト
 ```
-
-`/youtubei/v1/next` は非公式のAPIです。リクエストの間隔を400ms空け、取得ページ数も絞っています。
 
 ## 📄 ライセンス
 
