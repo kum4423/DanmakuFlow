@@ -4,7 +4,7 @@
 
 # DanmakuFlow
 
-**YouTubeにニコニコ動画風の流れるコメント（弾幕）を表示するFirefoxアドオン。**
+**YouTubeにニコニコ動画風の流れるコメント（弾幕）を表示するFirefoxアドオン。**<br>
 独自のサーバーは使わず、すべてブラウザの中だけで動きます。
 
 ![Firefox](https://img.shields.io/badge/Firefox-140%2B-FF7139?style=flat-square&logo=firefoxbrowser&logoColor=white)
