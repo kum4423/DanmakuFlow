@@ -1,0 +1,15 @@
+{
+  "name": "danmakuflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "YouTube専用の弾幕Firefoxアドオン",
+  "scripts": {
+    "test": "node test/run.js",
+    "lint": "web-ext lint",
+    "start": "web-ext run --source-dir .",
+    "build": "web-ext build --overwrite-dest"
+  },
+  "devDependencies": {
+    "web-ext": "^8.0.0"
+  }
+}

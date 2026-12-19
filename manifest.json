@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "DanmakuFlow",
+  "version": "0.1.0",
+  "description": "YouTubeにニコニコ風の流れるコメント（弾幕）を表示します。ライブはチャット、通常動画はコメント内のタイムスタンプから生成。",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "danmakuflow@local.example",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": [
+        "src/common.js",
+        "src/timestamps.js",
+        "src/innertube.js",
+        "src/timeline.js",
+        "src/renderer.js",
+        "src/content.js"
+      ],
+      "css": ["src/danmaku.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.youtube.com/live_chat*"],
+      "all_frames": true,
+      "js": ["src/chat-observer.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "DanmakuFlow",
+    "default_popup": "popup/popup.html"
+  }
+}

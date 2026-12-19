@@ -1,0 +1,25 @@
+.ytdm-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 30; /* 動画の上、プレイヤーのコントロールの下 */
+}
+
+.ytdm-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.35;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+  will-change: transform;
+}
+
+/* 広告再生中は非表示 */
+#movie_player.ad-showing .ytdm-layer {
+  display: none;
+}

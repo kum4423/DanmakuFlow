@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>DanmakuFlow</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>DanmakuFlow</h1>
+
+    <label class="row">
+      <span>弾幕を表示</span>
+      <input type="checkbox" id="enabled" />
+    </label>
+
+    <label class="row col">
+      <span>不透明度 <output data-for="opacity"></output></span>
+      <input type="range" id="opacity" min="0.2" max="1" step="0.05" />
+    </label>
+
+    <label class="row col">
+      <span>文字サイズ <output data-for="fontSize"></output>px</span>
+      <input type="range" id="fontSize" min="14" max="48" step="1" />
+    </label>
+
+    <label class="row col">
+      <span>流れる時間 <output data-for="duration"></output>秒（短いほど速い）</span>
+      <input type="range" id="duration" min="4" max="16" step="1" />
+    </label>
+
+    <label class="row col">
+      <span>表示範囲（画面上から） <output data-for="area"></output>%</span>
+      <input type="range" id="area" min="20" max="100" step="10" />
+    </label>
+
+    <label class="row col">
+      <span>コメント取得ページ数 <output data-for="maxPages"></output>（次の動画から反映）</span>
+      <input type="range" id="maxPages" min="1" max="30" step="1" />
+    </label>
+
+    <script src="../src/common.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
