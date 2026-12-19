@@ -1,7 +1,9 @@
 # DanmakuFlow
 
 **YouTubeにニコニコ動画風の流れるコメント（弾幕）を表示するFirefoxアドオン。**
-サーバーは使わず、すべてブラウザの中だけで動きます。
+独自のサーバーは使わず、すべてブラウザの中だけで動きます。
+
+<img src="icons/icon-96.png" width="96" height="96" alt="DanmakuFlow のアイコン">
 
 ![Firefox 140+](https://img.shields.io/badge/Firefox-140%2B-FF7139?style=flat-square&logo=firefoxbrowser&logoColor=white)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-4A90D9?style=flat-square)
@@ -28,7 +30,7 @@
 
 **とりあえず試す（一時的に読み込む）**
 
-1. このリポジトリをダウンロードして展開します。
+1. このリポジトリを手元に用意します。`git clone https://github.com/kum4423/DanmakuFlow.git` するか、GitHubの「Code」→「Download ZIP」で取得して展開してください。
 2. Firefoxで `about:debugging#/runtime/this-firefox` を開きます。
 3. 「一時的なアドオンを読み込む」を押し、`manifest.json` を選びます。
 
@@ -78,6 +80,7 @@ YouTubeの画面やデータの形式が変わると、動かなくなること�
 
 ```bash
 npm test         # ロジックの単体テスト（依存なし）
+npm install      # 以下のコマンドに必要な web-ext を入れる（初回のみ）
 npm run lint     # web-ext lint
 npm start        # Firefoxを起動して読み込む
 npm run build    # web-ext-artifacts/ に zip を作る
@@ -88,7 +91,7 @@ npm run build    # web-ext-artifacts/ に zip を作る
 - ライブ：`live_chat` のiframeの中でチャット欄の追加を `MutationObserver` で見張り、`postMessage` で親ページに渡します。
 - 通常動画：watchページのHTMLから `ytInitialData` とコメント用の continuation token を取り出し、`/youtubei/v1/next`（InnerTube）をページ送りして取得します。コメント本文の `mm:ss` / `h:mm:ss` を抜き出し、`video.currentTime` がその時刻を跨いだら流します。
 - 描画：Web Animations API とレーン方式の自作です。重なりを避けて、同時表示数にも上限があります。
-- 外部サーバーとの通信はありません。保存するのは設定だけで、`storage.local` に入ります。
+- 通信先は `youtube.com` だけです。独自のサーバーや解析サービスには何も送りません。保存するのは設定だけで、`storage.local` に入ります。
 
 **ファイル構成**
 
