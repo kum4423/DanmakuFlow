@@ -2,6 +2,7 @@
   "name": "danmakuflow",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "YouTube専用の弾幕Firefoxアドオン",
   "scripts": {
     "test": "node test/run.js",

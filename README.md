@@ -1,52 +1,114 @@
 # DanmakuFlow
 
-YouTube専用のFirefoxアドオン。ニコニコ動画風の流れるコメント（弾幕）を表示します。
-バックエンドなし、すべてブラウザ内で完結します。
+**YouTubeにニコニコ動画風の流れるコメント（弾幕）を表示するFirefoxアドオン。**
+サーバーは使わず、すべてブラウザの中だけで動きます。
 
-## 仕組み
+![Firefox 140+](https://img.shields.io/badge/Firefox-140%2B-FF7139?style=flat-square&logo=firefoxbrowser&logoColor=white)
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-4A90D9?style=flat-square)
+![YouTube](https://img.shields.io/badge/YouTube-only-FF0000?style=flat-square&logo=youtube&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-| 場面 | コメントの取得 | 発火 |
+---
+
+## ✨ できること
+
+| | 場面 | 流れるコメント |
 |---|---|---|
-| ライブ / チャットリプレイ | `live_chat` iframe 内の `MutationObserver` で新着を検知 → `postMessage` で親フレームへ | 受信したらキューに積んで流す |
-| 通常動画 | watchページの HTML から `ytInitialData` / `INNERTUBE_CONTEXT` を抽出 → コメント用 continuation token → `POST /youtubei/v1/next` をページ送り | コメント本文の `mm:ss` / `h:mm:ss` を抽出し、`video.currentTime` がその時刻を跨いだら流す |
+| 🔴 | ライブ配信・チャットリプレイ | チャット欄に届いた新着メッセージ |
+| 🎬 | 通常の動画 | コメント欄のうち、`1:23` のような**タイムスタンプ付き**のもの。その時刻に再生が来たときに流れます |
+| ⏯️ | 再生との同期 | 一時停止で止まり、再生速度に合わせて流れ、シークすると流れ直します |
+| 📺 | 広告 | 広告の再生中は表示しません |
+| 🎛️ | 設定 | 不透明度・文字サイズ・速度・表示範囲を変えられます |
 
-- タイムスタンプのないコメントは流しません。
-- 描画は自作（`src/renderer.js`）。Web Animations API とレーン方式で、DanMageのコードは流用していません。
-- 削除したもの（元々含めていません）: Twitch/Kick/Crunchyroll、danmage.com通信、コメント投稿・保存、7tv。
+タイムスタンプのないコメントは、通常の動画では流れません。音楽やゲーム実況のようにタイムスタンプ付きコメントが多い動画ほどにぎやかになります。
 
-## 使い方
+## 🚀 はじめかた
+
+まだ Firefox Add-ons には公開していません。次のどちらかで入れてください。
+
+**とりあえず試す（一時的に読み込む）**
+
+1. このリポジトリをダウンロードして展開します。
+2. Firefoxで `about:debugging#/runtime/this-firefox` を開きます。
+3. 「一時的なアドオンを読み込む」を押し、`manifest.json` を選びます。
+
+一時的な読み込みは、Firefoxを閉じると消えます。
+
+**ずっと使う（自分用に署名する）**
+
+Mozillaの開発者アカウントでAPIキーを取り、非公開（unlisted）で署名します。
 
 ```bash
-npm install          # web-ext を入れる（任意）
-npm test             # ロジックの単体テスト（依存なし: node test/run.js）
-npm run lint         # web-ext lint
-npm start            # Firefoxを起動して読み込む
-npm run build        # web-ext-artifacts/ に zip を作る
+npm install
+npx web-ext sign --channel=unlisted --api-key=<JWT issuer> --api-secret=<JWT secret>
 ```
 
-手動で読み込む場合: Firefoxで `about:debugging#/runtime/this-firefox` → 「一時的なアドオンを読み込む」→ `manifest.json` を選択。
+できあがった `.xpi` を Firefox にドラッグ＆ドロップすると、通常のアドオンとして入ります。
 
-設定（不透明度・文字サイズ・速度・表示範囲・取得ページ数）はツールバーのアイコンから変更できます。
+## 🎮 使い方
 
-## ファイル構成
+1. YouTubeで動画かライブ配信を開きます。
+2. 動画の上にコメントが流れます。流れない場合は、ツールバーの DanmakuFlow のアイコンを押して「弾幕を表示」がオンか確認してください。
+3. アイコンを押すと出る設定画面で、見た目を調整できます。
+
+| 設定 | 内容 |
+|---|---|
+| 弾幕を表示 | オン／オフ |
+| 不透明度 | コメントの濃さ |
+| 文字サイズ | 14〜48px |
+| 流れる時間 | 画面を横切る秒数。短いほど速くなります |
+| 表示範囲 | 画面の上から何％の範囲に流すか |
+| コメント取得ページ数 | 通常動画で取得するコメントの量。1ページで約20件です。次に開く動画から反映されます |
+
+## 🛠️ 困ったときは
+
+**コメントが流れない（ライブ）**
+ページを再読み込みしてください。それでも流れない場合は、チャット欄を非表示にしていないか確認してください。
+
+**コメントが流れない（通常の動画）**
+その動画のコメント欄に、タイムスタンプ付きのコメントがない可能性があります。コメントが無効になっている動画でも流れません。
+
+**コメントが少ない**
+取得するのは、人気順の上位コメントだけです。「コメント取得ページ数」を増やすと増えますが、YouTubeへのリクエストも増えます。
+
+**急に動かなくなった**
+YouTubeの画面やデータの形式が変わると、動かなくなることがあります。Firefoxの開発者ツール（F12）のコンソールに `[DanmakuFlow]` で始まるメッセージが出ていれば、Issueに貼ってください。
+
+## 👩‍💻 開発者向け
+
+```bash
+npm test         # ロジックの単体テスト（依存なし）
+npm run lint     # web-ext lint
+npm start        # Firefoxを起動して読み込む
+npm run build    # web-ext-artifacts/ に zip を作る
+```
+
+**仕組み**
+
+- ライブ：`live_chat` のiframeの中でチャット欄の追加を `MutationObserver` で見張り、`postMessage` で親ページに渡します。
+- 通常動画：watchページのHTMLから `ytInitialData` とコメント用の continuation token を取り出し、`/youtubei/v1/next`（InnerTube）をページ送りして取得します。コメント本文の `mm:ss` / `h:mm:ss` を抜き出し、`video.currentTime` がその時刻を跨いだら流します。
+- 描画：Web Animations API とレーン方式の自作です。重なりを避けて、同時表示数にも上限があります。
+- 外部サーバーとの通信はありません。保存するのは設定だけで、`storage.local` に入ります。
+
+**ファイル構成**
 
 ```
 manifest.json          MV3 / Firefox 140+
 src/common.js          設定の読み書き
-src/timestamps.js      コメント本文 → {time, text}
-src/innertube.js       watchページ解析 / InnerTube /next のページ送り
-src/timeline.js        currentTime に同期した発火（シーク・一時停止・広告対応）
-src/renderer.js        弾幕の描画エンジン
-src/content.js         司令塔（SPA遷移検知・モード切替）
-src/chat-observer.js   live_chat iframe 内のチャット監視
-popup/                 設定UI
+src/timestamps.js      コメント本文 → { time, text }
+src/innertube.js       watchページの解析 / InnerTube のページ送り
+src/timeline.js        currentTime に同期した発火（シーク・一時停止・広告に対応）
+src/renderer.js        弾幕の描画
+src/content.js         全体の制御（ページ遷移の検知・モード切り替え）
+src/chat-observer.js   live_chat のiframe内のチャット監視
+popup/                 設定画面
 test/run.js            単体テスト
 ```
 
-## 注意・既知の制限
+`/youtubei/v1/next` は非公式のAPIです。リクエストの間隔を400ms空け、取得ページ数も絞っています。
 
-- YouTubeの内部構造（DOM・InnerTubeのレスポンス）は予告なく変わります。壊れた場合は `src/chat-observer.js` のセレクタ、`src/innertube.js` の `parseCommentsResponse` を見直してください。
-- `/youtubei/v1/next` は非公式APIです。リクエスト間に400msの間隔を空け、取得ページ数も既定10ページ（約200件）に絞っています。
-- コメントが大量にある動画では、人気順の上位コメントしか取得しません（並び替えは未対応）。
-- `browser_specific_settings.gecko.id` は仮の値です。公開する場合は自分のIDに変更してください。
-- 実際のYouTube上での動作確認はこの環境ではできていません。ロジックはモックデータでテストしています。
+## 📄 ライセンス
+
+[MIT License](LICENSE)
+
+ニコニコ風のコメント表示というアイデアは [DanMage](https://github.com/teststaybaka/danmage)（GPL-3.0）を参考にしました。このリポジトリのコードは新しく書いたもので、DanMageのコードは含みません。
