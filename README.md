@@ -1,3 +1,4 @@
+<div align="center">
 [![DanmakuFlowのアイコン](https://github.com/kum4423/DanmakuFlow/raw/main/docs/icon.png)](https://github.com/kum4423/DanmakuFlow/blob/main/docs/icon.png)
 
 # DanmakuFlow
@@ -13,6 +14,7 @@
 [![弾幕の表示例。暗い背景の上を、右から左へ日本語のコメントが流れている](https://github.com/kum4423/DanmakuFlow/raw/main/docs/main.png)](https://github.com/kum4423/DanmakuFlow/blob/main/docs/main.png)
 
 画面はサンプルです（映像は背景の見本、コメントは例です。YouTubeの画面そのものではなく、このアドオンの描画部分で作っています）。
+</div>
 
 ---
 
