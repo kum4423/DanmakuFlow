@@ -102,6 +102,7 @@ src/renderer.js        弾幕の描画
 src/content.js         全体の制御（ページ遷移の検知・モード切り替え）
 src/chat-observer.js   live_chat のiframe内のチャット監視
 popup/                 設定画面
+icons/                 アイコン（icon.svg が元データ、icon-*.png はそこから書き出したもの）
 test/run.js            単体テスト
 ```
 
