@@ -5,7 +5,7 @@
   "description": "YouTubeにニコニコ風の流れるコメント（弾幕）を表示します。ライブはチャット、通常動画はコメント内のタイムスタンプから生成。",
   "browser_specific_settings": {
     "gecko": {
-      "id": "danmakuflow@local.example",
+      "id": "danmakuflow@kum4423.github.io",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["none"]
