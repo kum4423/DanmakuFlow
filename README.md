@@ -12,6 +12,8 @@
 ![YouTube](https://img.shields.io/badge/YouTube-only-FF0000?style=flat-square&logo=youtube&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
+[![Firefox Add-ons で入手](https://img.shields.io/badge/Firefox%20Add--ons-%E3%81%A7%E5%85%A5%E6%89%8B-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/ja/firefox/addon/danmakuflow/)
+
 [![弾幕の表示例。暗い背景の上を、右から左へ日本語のコメントが流れている](https://github.com/kum4423/DanmakuFlow/raw/main/docs/main.png)](https://github.com/kum4423/DanmakuFlow/blob/main/docs/main.png)
 
 画面はサンプルです（映像は背景の見本、コメントは例です。YouTubeの画面そのものではなく、このアドオンの描画部分で作っています）。
@@ -49,7 +51,16 @@
 
 ## 🚀 はじめかた
 
-まだ Firefox Add-ons には公開していません。Firefox 140 以降で、次のどちらかの方法で入れてください。
+Firefox 140 以降で使えます。
+
+**Firefox Add-ons からインストール（おすすめ）**
+
+1. [DanmakuFlow の Firefox Add-ons のページ](https://addons.mozilla.org/ja/firefox/addon/danmakuflow/)を開きます。
+2. 「Firefoxへ追加」を押し、確認の画面で「追加」を押します。
+
+新しいバージョンが公開されると、自動で更新されます。
+
+ここから下は、ソースコードから入れたい人向けの方法です。
 
 **とりあえず試す（一時的に読み込む）**
 
@@ -59,7 +70,7 @@
 
 一時的な読み込みは、Firefoxを閉じると消えます。
 
-**ずっと使う（自分用に署名する）**
+**ソースから署名して使う**
 
 Mozillaの開発者アカウントでAPIキーを取り、非公開（unlisted）で署名します。
 
@@ -72,7 +83,7 @@ npx web-ext sign --channel=unlisted --api-key=<JWT issuer> --api-secret=<JWT sec
 
 **更新**
 
-`git pull` するか、ZIPを取り直します。一時的に読み込んでいる場合は、`about:debugging` のアドオンの欄で「再読み込み」を押してください。署名した `.xpi` は、新しく署名したものを入れ直します。
+Firefox Add-ons から入れた場合は、自動で更新されます。ソースから入れた場合は、`git pull` するか、ZIPを取り直します。一時的に読み込んでいる場合は、`about:debugging` のアドオンの欄で「再読み込み」を押してください。署名した `.xpi` は、新しく署名したものを入れ直します。
 
 ## 🎮 使い方
 
@@ -110,7 +121,7 @@ YouTubeの画面やデータの形式が変わると、動かなくなること�
 
 **アンインストール**
 
-一時的に読み込んだ場合は、`about:debugging` で「削除」を押すか、Firefoxを閉じてください。署名して入れた場合は、`about:addons` から削除します。設定も一緒に消えます。
+Firefox Add-ons から入れた場合と、署名して入れた場合は、`about:addons` から削除します。一時的に読み込んだ場合は、`about:debugging` で「削除」を押すか、Firefoxを閉じてください。どの場合も、設定も一緒に消えます。
 
 ## 👩‍💻 開発者向け
 
