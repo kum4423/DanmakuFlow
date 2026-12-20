@@ -2,41 +2,69 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
     <title>DanmakuFlow</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <h1>DanmakuFlow</h1>
+    <header class="head">
+      <img src="../icons/icon-48.png" alt="" width="34" height="34" />
+      <div>
+        <h1>DanmakuFlow</h1>
+        <p>YouTube の弾幕コメント</p>
+      </div>
+    </header>
 
-    <label class="row">
-      <span>弾幕を表示</span>
-      <input type="checkbox" id="enabled" />
-    </label>
+    <section class="glass card">
+      <div class="row switch-row">
+        <label for="enabled">弾幕を表示</label>
+        <input type="checkbox" id="enabled" role="switch" />
+      </div>
+    </section>
 
-    <label class="row col">
-      <span>不透明度 <output data-for="opacity"></output></span>
-      <input type="range" id="opacity" min="0.2" max="1" step="0.05" />
-    </label>
+    <section class="glass card">
+      <div class="field">
+        <div class="row">
+          <label for="opacity">不透明度</label>
+          <output for="opacity" data-for="opacity"></output>
+        </div>
+        <input type="range" id="opacity" min="0.2" max="1" step="0.05" />
+      </div>
 
-    <label class="row col">
-      <span>文字サイズ <output data-for="fontSize"></output>px</span>
-      <input type="range" id="fontSize" min="14" max="48" step="1" />
-    </label>
+      <div class="field">
+        <div class="row">
+          <label for="fontSize">文字サイズ</label>
+          <output for="fontSize" data-for="fontSize"></output>
+        </div>
+        <input type="range" id="fontSize" min="14" max="48" step="1" />
+      </div>
 
-    <label class="row col">
-      <span>流れる時間 <output data-for="duration"></output>秒（短いほど速い）</span>
-      <input type="range" id="duration" min="4" max="16" step="1" />
-    </label>
+      <div class="field">
+        <div class="row">
+          <label for="duration">流れる時間 <small>短いほど速い</small></label>
+          <output for="duration" data-for="duration"></output>
+        </div>
+        <input type="range" id="duration" min="4" max="16" step="1" />
+      </div>
 
-    <label class="row col">
-      <span>表示範囲（画面上から） <output data-for="area"></output>%</span>
-      <input type="range" id="area" min="20" max="100" step="10" />
-    </label>
+      <div class="field">
+        <div class="row">
+          <label for="area">表示範囲 <small>画面上から</small></label>
+          <output for="area" data-for="area"></output>
+        </div>
+        <input type="range" id="area" min="20" max="100" step="10" />
+      </div>
 
-    <label class="row col">
-      <span>コメント取得ページ数 <output data-for="maxPages"></output>（次の動画から反映）</span>
-      <input type="range" id="maxPages" min="1" max="30" step="1" />
-    </label>
+      <hr />
+
+      <div class="field">
+        <div class="row">
+          <label for="maxPages">コメント取得ページ数 <small class="sub">次の動画から反映</small></label>
+          <output for="maxPages" data-for="maxPages"></output>
+        </div>
+        <input type="range" id="maxPages" min="1" max="30" step="1" />
+      </div>
+    </section>
 
     <script src="../src/common.js"></script>
     <script src="popup.js"></script>
