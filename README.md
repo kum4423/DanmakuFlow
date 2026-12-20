@@ -12,7 +12,7 @@
 ![YouTube](https://img.shields.io/badge/YouTube-only-FF0000?style=flat-square&logo=youtube&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-[![Firefox Add-ons 入手する](https://img.shields.io/badge/Firefox%20Add--ons-%E3%81%A7%E5%85%A5%E6%89%8B-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/ja/firefox/addon/danmakuflow/)
+[![Firefox Add-ons 入手](https://img.shields.io/badge/Firefox%20Add--ons-入手する-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/ja/firefox/addon/danmakuflow/)
 
 [![弾幕の表示例。暗い背景の上を、右から左へ日本語のコメントが流れている](https://github.com/kum4423/DanmakuFlow/raw/main/docs/main.png)](https://github.com/kum4423/DanmakuFlow/blob/main/docs/main.png)
 
