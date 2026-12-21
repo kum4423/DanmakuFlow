@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "DanmakuFlow",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "YouTubeにニコニコ風の流れるコメント（弾幕）を表示します。ライブはチャット、通常動画はコメント内のタイムスタンプから生成。",
   "browser_specific_settings": {
     "gecko": {
